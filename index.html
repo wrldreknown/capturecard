@@ -124,7 +124,6 @@ header{padding:22px}details{padding:12px 16px;border:1px solid var(--gold)}summa
 <nav style="display:flex;gap:8px;max-width:1100px;margin:0 auto 12px"><a style="text-decoration:none;padding:6px 14px;border:1px solid var(--gold);border-radius:6px;background:var(--panel);color:var(--gold)" aria-current="page">Deck binder</a><a style="text-decoration:none;padding:6px 14px;border:1px solid var(--gold);border-radius:6px;background:var(--panel);color:var(--steel)" href="weapons/index.html">Weapons</a></nav>
 <div class="wrap">
 <div class="row"><label>Page title <input id="title"></label><button id="save">Save as HTML</button></div>
-<div class="row"><label>Cards in deck <input id="size" type="number" min="1" max="600" style="width:90px"></label></div>
 <details><summary>Settings</summary><p>Background design</p><div class="row" id="presets"></div><div class="row"><button id="bgup">Upload your own background</button><button id="bgoff">Remove upload</button><label>Image fit <select id="bgfit"><option value="cover">Fill screen</option><option value="contain">Show whole image</option></select></label></div><p>Colors</p><div class="row" id="colors"></div> <button id="reset">Reset colors</button></details>
 <div class="row tabs" id="tabs"></div>
 <header>
@@ -141,6 +140,7 @@ header{padding:22px}details{padding:12px 16px;border:1px solid var(--gold)}summa
  <h2>New decks</h2>
  <label><input type="checkbox" id="keep" style="width:auto"> Keep my current decks</label>
  <label>How many<select id="count"></select></label>
+ <label>Maximum cards in each deck (1 to 200)<input id="max" type="number" min="1" max="200"></label>
  <div id="briefs"></div>
  <p>Mention things like attack, combo, trap or healing, plus themes like fire or dragon. A blank box gives a surprise deck.</p>
  <div class="row"><button id="make">Generate</button><button id="cancel">Cancel</button></div>
@@ -268,10 +268,6 @@ const C=[['panel','Panels','#0b1120'],['btn','Buttons','#2b374b'],['steel','Text
 function paint(){W.colors=W.colors||{};C.forEach(([k,,v])=>{const x=W.colors[k]||v;document.documentElement.style.setProperty('--'+k,x);$('col-'+k).value=x});S.forEach((t,i)=>t.c=W.colors['s'+i]||C[8+i][2])}
 C.forEach(([k,n])=>{const l=el('label','',n+' '),i=el('input');i.type='color';i.id='col-'+k;i.style.cssText='width:44px;height:32px;padding:2px';i.oninput=()=>{W.colors[k]=i.value;render()};l.append(i);$('colors').append(l)});
 $('reset').onclick=()=>{W.colors={};render()};
-$('size').onchange=()=>{const n=Math.min(D.parts?600:200,Math.max(1,Math.round(+$('size').value)||D.cards.length)),a=D.cards;
- if(n<a.length){if(!confirm(`Remove ${a.length-n} cards from the end of the binder?`))return render();a.length=n}
- else{const p=kind(a)===1,used=new Set(a.map(c=>c.name));while(a.length<n)a.push(card(p?1+a.length%3:a.length%4,undefined,p,used))}
- a.sort((x,y)=>x.s-y.s);page=0;render()};
 const lead=d=>{const n=S.map((_,i)=>d.cards.filter(c=>c.s===i).length);return n.indexOf(Math.max(...n))};
 function btn(text,fn,cls){const b=el('button',cls,text);b.onclick=fn;return b}
 function fuse(all,[ns,np]){const b=ns<2?[]:all.filter(c=>!c.s&&!c.of&&!c.p).sort(()=>Math.random()-.5),used=new Set(),made=[];
@@ -284,7 +280,7 @@ function merge(){const ds=W.decks,total=ds.reduce((n,d)=>n+d.cards.length,0);
  const k=[0,1].map(p=>ds.reduce((n,d)=>n+(d.k?d.k[p]:+(kind(d.cards)===p)),0));
  W.decks=[{k,from:ds.map(({cards,...d})=>d),name:'Master Deck',desc:'Combined from '+ds.map(d=>d.name).join(', ')+'.',cover:ds.find(d=>d.cover)?.cover||'',runes:'MASTER DECK',
  parts:ds.flatMap(d=>d.parts||[{s:lead(d),cover:d.cover}]).slice(0,3),cards:fuse(ds.flatMap(d=>d.cards),k).sort((a,b)=>a.s-b.s)}];go(0)}
-function openGen(){const n=W.decks.length;$('keep').checked=n>0&&n<3;$('keep').disabled=!n||n>2;$('cancel').hidden=!!W.forced;slots();$('gen').showModal()}
+function openGen(){const n=W.decks.length;$('keep').checked=n>0&&n<3;$('keep').disabled=!n||n>2;$('cancel').hidden=!!W.forced;$('max').value=W.max||40;slots();$('gen').showModal()}
 function removeAll(){if(!confirm('Remove all decks? This cannot be undone.'))return;W.decks=[];W.active=0;W.forced=false;D=undefined;page=0;render()}
 function discard(){if(!confirm('Discard the master deck? You will need to generate new decks.'))return;W.decks=[];W.active=0;W.forced=true;D=undefined;page=0;render();openGen()}
 function separate(){const m=D,meta=m.from||m.parts.map((_,i)=>({name:'Deck '+(i+1),desc:'',cover:''}));
@@ -320,10 +316,11 @@ $('load').onclick=async()=>{let o;try{const bin=atob($('code').value.replace(/\s
  W.forced=false;$('exp').close();go(W.decks.length-1)};
 $('expx').onclick=()=>$('exp').close();
 function slots(){const max=$('keep').checked?3-W.decks.length:3;$('count').replaceChildren(...Array.from({length:max},(_,i)=>new Option(i+1)));briefs()}
-function briefs(){const nums=[...$('briefs').querySelectorAll('input')].map(t=>t.value);const cls=[...$('briefs').querySelectorAll('select')].map(t=>t.value);const old=[...$('briefs').querySelectorAll('textarea')].map(t=>t.value);$('briefs').replaceChildren(...Array.from({length:+$('count').value},(_,i)=>{const l=el('label','','Deck '+(i+1)+' should specialize in'),t=el('textarea');t.rows=2;t.maxLength=200;t.value=old[i]||'';l.append(t);const c=el('select');c.add(new Option('Summoner','0'));c.add(new Option('Physical','1'));c.value=cls[i]||'0';const k=el('label','','Deck '+(i+1)+' classification');k.append(c);const num=el('input');num.type='number';num.min=1;num.max=200;num.value=nums[i]||(D&&!D.parts?D.cards.length:40);const m=el('label','','Number of cards (1 to 200)');m.append(num);const box=el('div','gbox');box.append(k,m,l);return box}))}
+function briefs(){const cls=[...$('briefs').querySelectorAll('select')].map(t=>t.value);const old=[...$('briefs').querySelectorAll('textarea')].map(t=>t.value);$('briefs').replaceChildren(...Array.from({length:+$('count').value},(_,i)=>{const l=el('label','','Deck '+(i+1)+' should specialize in'),t=el('textarea');t.rows=2;t.maxLength=200;t.value=old[i]||'';l.append(t);const c=el('select');c.add(new Option('Summoner','0'));c.add(new Option('Physical','1'));c.value=cls[i]||'0';const k=el('label','','Deck '+(i+1)+' classification');k.append(c);const box=el('div','gbox');box.append(k,l);return box}))}
 $('gen').oncancel=e=>{if(W.forced)e.preventDefault()};$('keep').onchange=slots;$('count').onchange=briefs;$('cancel').onclick=()=>$('gen').close();
 $('make').onclick=()=>{const keep=$('keep').checked;if(!keep&&W.decks.length&&!confirm('Replace all current decks?'))return;
- const cls=$('briefs').querySelectorAll('select'),nums=$('briefs').querySelectorAll('input'),made=[...$('briefs').querySelectorAll('textarea')].map((t,i)=>deck(t.value,Math.min(200,Math.max(1,Math.round(+nums[i].value)||40)),cls[i].value==='1')),first=keep?W.decks.length:0;
+ W.max=Math.min(200,Math.max(1,Math.round(+$('max').value)||40));
+ const cls=$('briefs').querySelectorAll('select'),made=[...$('briefs').querySelectorAll('textarea')].map((t,i)=>deck(t.value,W.max,cls[i].value==='1')),first=keep?W.decks.length:0;
  W.decks=(keep?W.decks:[]).concat(made);W.forced=false;$('gen').close();go(first)};
 function wheel(lead){const list=D.parts?D.parts.map(x=>x.s):lead===null?[0,1,2,3]:[lead];
  const cards=Array.from({length:12},(_,i)=>{const s=list[i%list.length];return `<g transform="rotate(${i*30} 150 150)"><path d="M113 12Q150 -2 187 12L165 112H135Z" fill="${S[s].c}" stroke="#d8b35a" stroke-width="4"/><path d="M122 20Q150 10 178 20L163 90H137Z" fill="none" stroke="#ffffff66" stroke-width="2"/><text x="150" y="42" font-size="24">${S[s].s}</text></g>`}).join('');
@@ -351,6 +348,7 @@ function scene(k){const [,hi,lo,s1,s2]=P[k],w=innerWidth,h=innerHeight,m=w/2;
  for(let i=0;i<70;i++){const x=(i*137.5*7)%w,y=(i*97.3*5)%h;o+=`<circle cx="${x}" cy="${y}" r="${1+i%3*.7}" fill="${hi}" opacity="${.2+i%5*.12}"/>`}
  return 'url("data:image/svg+xml,'+encodeURIComponent(o+'</svg>')+'")'}
 function backdrop(){const k=P[W.bgKey]?W.bgKey:'obsidian',e=$('bg');e.style.backgroundImage=W.bgImg?`url("${W.bgImg}")`:scene(k);e.style.backgroundSize=W.bgImg?W.bgFit||'cover':'cover';
+ try{localStorage.setItem('mirror-bg',JSON.stringify({key:k,img:W.bgImg||'',fit:W.bgFit||'cover'}))}catch(x){}
  $('bgfit').value=W.bgFit||'cover';$('bgoff').disabled=!W.bgImg;
  $('presets').replaceChildren(...Object.entries(P).map(([id,p])=>{const b=el('button',!W.bgImg&&id===k?'on':''),i=el('i');i.style.cssText=`border-color:${p[1]};background:${p[3]}`;b.append(i,p[0]);b.onclick=()=>{W.bgKey=id;W.bgImg='';backdrop();store()};return b}))}
 $('bgup').onclick=()=>upload(u=>W.bgImg=u,1600);
@@ -360,7 +358,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(backdrop,20
 function render(){
  backdrop();
  document.body.classList.toggle('empty',!W.decks.length);tabs();if(!D){paint();$('title').value=W.title;document.title=W.title;store();return}
- paint();$('size').value=D.cards.length;
+ paint();
  const spreads=Math.ceil(D.cards.length/18);page=Math.min(page,spreads-1);
  document.title=W.title;$('title').value=W.title;$('name').value=D.name;$('desc').value=D.desc;
  const counts=S.map((_,i)=>D.cards.filter(c=>c.s===i).length),max=Math.max(...counts),lead=counts.indexOf(max);

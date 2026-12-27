@@ -125,14 +125,13 @@ textarea#in{width:100%}.rouzer{display:block}
 <details id="ins" open><summary>Insert a deck</summary><label>Deck code<textarea id="in" rows="3" placeholder="Paste a code from your deck binder (starts with DECK1.)" style="width:100%"></textarea></label>
 <div class="row"><button id="add">Insert deck</button></div><p id="msg" role="status"></p><div id="list"></div></details>
 <div class="row"><label>Weapon <select id="weapon"><option value="blade">Blade</option><option value="blaster">Blaster</option></select></label></div>
-<details><summary>Background</summary><div class="row" id="presets"></div><div class="row"><button id="bgup">Upload your own background</button><button id="bgoff">Remove upload</button><label>Image fit <select id="bgfit"><option value="cover">Fill screen</option><option value="contain">Show whole image</option></select></label></div></details>
 <div id="view" hidden>
 <div class="row" id="picks"></div><h2 id="dname"></h2><p id="ddesc"></p>
 <div class="row"><button id="prev">Previous pages</button><span id="pg"></span><button id="next">Next pages</button></div>
 <div class="book"><div class="page" id="left"></div><div class="rings"></div><div class="page" id="right"></div></div>
 </div></div>
 <dialog id="card"><h2 id="cname"></h2><p id="cinfo"></p><div id="cimg"></div><p id="ctext" style="white-space:pre-line"></p><button id="close">Close</button></dialog>
-<input type="file" id="file" accept="image/*" hidden>
+
 <script>
 const $=id=>document.getElementById(id);
 const pick=a=>a[Math.random()*a.length|0];
@@ -295,13 +294,11 @@ async function read(code){
  const s=new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
  const o=JSON.parse(await new Response(s).text());
  if(!Array.isArray(o.deck?.cards)||!o.deck.cards.length)throw 0;return o}
-function save(){try{localStorage.setItem('weapons',JSON.stringify({codes:W.codes,weapon:W.weapon,bg:W.bg,title:W.title}))}catch(e){$('msg').textContent='This browser could not save that, so it will be gone after a reload.'}}
-const bgNow=()=>W.bg||all[all.length-1]?.bg||{};
-function backdrop(){const g=bgNow(),k=P[g.key]?g.key:'obsidian',e=$('bg');
- e.style.backgroundImage=g.img?`url("${g.img}")`:scene(k);e.style.backgroundSize=g.img?g.fit||'cover':'cover';
- $('bgfit').value=g.fit||'cover';$('bgoff').disabled=!g.img;
- $('presets').replaceChildren(...Object.entries(P).map(([id,p])=>{const x=el('button',!g.img&&id===k?'on':''),i=el('i');i.style.cssText=`border-color:${p[1]};background:${p[3]}`;x.append(i,p[0]);x.onclick=()=>setBg({key:id,img:''});return x}))}
-function setBg(change){W.bg={...bgNow(),...change};save();backdrop()}
+function save(){try{localStorage.setItem('weapons',JSON.stringify({codes:W.codes,weapon:W.weapon,title:W.title}))}catch(e){$('msg').textContent='This browser could not save that, so it will be gone after a reload.'}}
+function backdrop(){let g;try{g=JSON.parse(localStorage.getItem('mirror-bg'))}catch(x){}
+ g=g||all[all.length-1]?.bg||{};const e=$('bg');
+ e.style.backgroundImage=g.img?`url("${g.img}")`:scene(P[g.key]?g.key:'obsidian');e.style.backgroundSize=g.img?g.fit||'cover':'cover'}
+addEventListener('storage',e=>{if(e.key==='mirror-bg')backdrop()});
 function edit(c){$('cname').textContent=c.name;
  $('cinfo').textContent=look(c.s,c.p).s+' '+look(c.s,c.p).n+(c.s<2?', '+'★'.repeat(c.level):'')+(c.s?'':', ATK '+(BOOST===0?up(c.ap):c.ap));
  $('cimg').replaceChildren(...(c.img?[Object.assign(img(c.img),{style:'max-width:100%'})]:[]));
@@ -328,16 +325,12 @@ $('add').onclick=async()=>{const code=$('in').value.trim();let o;
  try{o=await read(code)}catch(e){$('msg').textContent='That code could not be read. Copy the whole code from the binder and paste it again.';return}
  if(o.deck.parts||all.some(x=>x.deck.parts)){W.codes=[];all=[]}
  if(all.length>=3){$('msg').textContent='The weapon holds 3 decks. Remove one first.';return}
- W.codes.push(code);all.push(o);W.bg=null;cur=all.length-1;page=0;$('in').value='';$('msg').textContent='Inserted '+o.deck.name+'.';save();draw()};
+ W.codes.push(code);all.push(o);cur=all.length-1;page=0;$('in').value='';$('msg').textContent='Inserted '+o.deck.name+'.';save();draw()};
 $('title').onchange=()=>{W.title=$('title').value.trim();showName();save()};
 function showName(){$('title').value=document.title=W.title||'Mirror Suit Weapons'}
 $('weapon').onchange=()=>{W.weapon=$('weapon').value;save();draw()};
 $('prev').onclick=()=>{page--;book()};$('next').onclick=()=>{page++;book()};
 $('close').onclick=()=>$('card').close();
-$('bgup').onclick=()=>{$('file').value='';$('file').click()};
-$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const i=new Image();i.onload=()=>{const r=Math.min(1,1600/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);setBg({img:c.toDataURL('image/webp',.82)});URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
-$('bgoff').onclick=()=>setBg({img:''});
-$('bgfit').onchange=()=>setBg({fit:$('bgfit').value});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(backdrop,200)});
 try{Object.assign(W,JSON.parse(localStorage.getItem('weapons')))}catch(e){}
 showName();
