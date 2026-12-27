@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirror Suit Weapons</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Pirata+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#c9d2dc;--ink:#10151f;--blade:#1f4fa8;--ryuki:#a3141c;--gold:#d8b35a;--page:#1b2433;--bg:#b01c12;--bg2:#4a0705;--panel:#0b1120;--binder:#5a1016;--btn:#2b374b;--cover:#3567b5;--frame:#a9b4c2}
+*{box-sizing:border-box}
+body{margin:0;font:500 16px Rajdhani,sans-serif;color:var(--steel);padding:16px;
+background:#08080a}
+h1,h2{font-family:Cinzel,serif;margin:0}
+input,textarea,select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid #667892;padding:6px 10px;border-radius:2px}
+button{cursor:pointer;font-weight:700;background:var(--btn)}
+button:hover,.card:hover{filter:brightness(1.2)}
+:focus-visible{outline:2px solid var(--gold)}
+.wrap{max-width:1100px;margin:auto}
+header{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:center;border:3px double var(--gold);padding:16px;background:var(--panel)}
+header input,header textarea{width:100%;margin-bottom:8px}
+#name{font:700 26px Cinzel,serif}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.emblem{width:min(80%,96px);aspect-ratio:1/.9;flex:none;margin:auto;display:grid;place-items:center;overflow:hidden;background:var(--c,#14336b);color:#fff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.emblem img{width:100%;height:100%;object-fit:cover;min-height:0}
+.leaf .emblem{font-size:46px}
+.suits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.suit{border:1px solid #56657d;border-left:6px solid var(--c);padding:10px;background:var(--panel)}
+.suit.top{border-color:var(--gold);box-shadow:0 0 14px var(--c)}
+.suit b{font-size:19px}.suit p{margin:4px 0}
+.bar{height:6px;background:var(--c)}
+#focus{font-size:20px;color:var(--gold);margin:12px 0}
+.book{display:grid;grid-template-columns:1fr 34px 1fr;background:var(--binder);padding:14px;border-radius:12px;border:2px solid var(--gold);box-shadow:0 20px 40px #000a}
+.page{background:var(--page);padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;box-shadow:inset 0 0 30px #0009}
+.rings{background:repeating-linear-gradient(transparent 0 50px,var(--steel) 50px 58px,#4a5465 58px 62px,transparent 62px 100px)}
+.pocket{border:1px solid #ffffff30;padding:4px;aspect-ratio:5/7.6;position:relative}
+.no{position:absolute;bottom:-1px;right:4px;font-size:11px}
+.card{width:100%;height:94%;padding:4px;display:flex;flex-direction:column;background:linear-gradient(135deg,#fff9,#0003 30%,#fff7 50%,#0004),var(--frame);color:var(--ink);border:0;border-radius:7px;text-align:center;overflow:hidden}
+.card>*{flex:none}
+.top1{display:flex;justify-content:space-between;background:var(--c);color:#fff;padding:0 5px;border-radius:4px 4px 0 0;font-size:13px}
+.nm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{flex:1;min-height:0;position:relative;overflow:hidden;border:2px solid var(--c);display:flex;flex-direction:column;justify-content:center;color:#fff;background:repeating-conic-gradient(from 20deg,#ffffff14 0 20deg,transparent 0 50deg),var(--ink)}
+.emblem{grid-template:100%/100%;place-items:center}.art .emblem{font-size:30px;width:min(70%,72px)}
+.art small{font-weight:700}
+.ap{display:flex;justify-content:space-between;background:var(--ink);color:var(--gold);padding:0 5px;font-weight:700;font-size:12px;border-radius:0 0 4px 4px}
+dialog{background:var(--panel);color:var(--steel);border:3px double var(--gold);width:min(420px,94vw)}
+dialog::backdrop{background:#000b}
+dialog label{display:block;margin-bottom:8px}dialog label>*{width:100%}
+@media(max-width:760px){header,.book{grid-template-columns:1fr}.rings{display:none}.page{padding:6px;gap:4px}.nm,.top1,.ap{font-size:10px}.art .emblem{font-size:20px}}
+.dock{flex:1 1 100%;display:grid;grid-template-columns:70px 1fr;align-items:end}
+.dial{height:70px;border-radius:50%;background:repeating-radial-gradient(#555f70 0 4px,#161a22 4px 11px);border:3px solid var(--gold);margin-right:-14px;z-index:1}
+.mini{flex:none;width:34px;height:44px}
+.pages>span{flex:1;min-width:0;display:flex;background:radial-gradient(#14336b,#05070c)}
+@media(max-width:600px){.dock{grid-template-columns:1fr}.dial{display:none}}
+.master{flex:1 1 100%;display:grid;grid-template-columns:110px 1fr;align-items:center}.master .hilt{grid-area:1/1}
+.holder{min-width:0;padding:10px 30px 0 10px;background:linear-gradient(#3a3f4a,#101218);clip-path:polygon(0 0,96% 0,100% 35%,92% 100%,5% 100%);text-align:center}
+.holder .pages{height:56px}.holder .pages>span{align-items:center;justify-content:center;font-size:28px;color:#fff}
+.holder strong{display:block;color:var(--gold);font:700 20px Cinzel,serif}.etch{height:16px;background:repeating-linear-gradient(105deg,var(--gold) 0 34px,#15181f 34px 42px)}
+.empty .wrap>:not(#tabs):not(details):not(:first-child){display:none}
+.rouzer{flex:1 1 100%;width:100%;height:auto;filter:drop-shadow(0 8px 8px #000a)}.rouzer text{text-anchor:middle;font-family:Cinzel,serif;font-weight:700}
+.weapon{position:relative;flex:1 1 100%}.weapon .rouzer{display:block}.gun :is(path,rect)[fill]:not([fill=none]){filter:url(#bev) drop-shadow(1px 4px 1px #0008)}
+.tome{display:block;width:100%;max-width:290px;margin:auto;padding:0;border:0;background:none;cursor:pointer}.tome svg{display:block;width:100%;filter:drop-shadow(0 8px 8px #000a)}
+.tome text{text-anchor:middle;dominant-baseline:central;fill:#fff}
+.blade{flex:1 1 100%;display:flex;justify-content:center;gap:clamp(8px,2.5vw,26px);padding:14px 0 6px}
+.blade .relic{flex:0 1 190px;min-width:0;aspect-ratio:5/7.6;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:5px;padding:26px 9px 24px;position:relative;border:4px solid #111;border-radius:12px;color:#2a1610;background:radial-gradient(circle at 30% 20%,#fffaf0,#d9ccb4);box-shadow:0 8px 16px #000a;transition:transform .2s}
+.relic:hover{transform:translateY(-5px)}
+.blade .relic.on{transform:translateY(-10px);box-shadow:0 0 0 3px var(--gold),0 0 22px var(--c)}
+.blade.full .relic{box-shadow:0 0 10px 3px #ffd84a}.blade.full .relic.on{box-shadow:0 0 0 4px #fff,0 0 22px 8px #ffd84a}
+.pip{position:absolute;top:3px;left:9px;font:400 19px/1 "Pirata One",serif;color:var(--c)}
+.pip.low{top:auto;left:auto;bottom:3px;right:9px;transform:rotate(180deg)}
+.window{min-height:0;position:relative;display:grid;place-items:center;overflow:hidden;border:4px ridge var(--gold);color:#fff;font-size:clamp(34px,7vw,76px);text-shadow:0 0 14px #000;background:repeating-conic-gradient(#ffffff17 0 6deg,transparent 0 22.5deg),radial-gradient(var(--c),#0a0608 85%)}
+.window::after{content:"";position:absolute;inset:4px;border:1px solid var(--gold);clip-path:polygon(0 0,28% 0,0 20%,0 80%,28% 100%,72% 100%,100% 80%,100% 20%,72% 0,100% 0,100% 100%,0 100%)}
+.window img{position:absolute;width:100%;height:100%;object-fit:cover}
+.plate{background:#17100d;color:#ecd48f;border:2px solid var(--gold);font:400 clamp(13px,2vw,19px)/1.1 "Pirata One",serif;padding:4px 2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.info{font-size:clamp(10px,1.4vw,14px);line-height:1.1}
+.relic.blank .window{background:repeating-linear-gradient(45deg,#3a2a18 0 8px,#17100d 8px 16px);color:var(--gold)}
+#bg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}
+#presets button{display:flex;align-items:center;gap:8px}#presets i{width:22px;height:22px;border:3px solid;border-radius:3px}
+#presets .on{outline:2px solid var(--gold)}
+[hidden]{display:none!important}.card.special{--frame:#c6afe0}
+
+/* layered finish; weapons are left alone */
+button:not(.card,.tome,.relic){border:1px solid var(--gold);border-radius:6px;background:linear-gradient(#ffffff2e,#ffffff0a 48%,#0003 52%,#0005),var(--btn);box-shadow:inset 0 1px #fff4,inset 0 -2px 4px #0008,0 3px 8px #0009;text-shadow:0 1px 2px #000}
+button:not(.card,.tome,.relic):active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}
+input,textarea,select{border-radius:6px;box-shadow:inset 0 2px 6px #000a,0 1px #fff2}
+h2,#name{color:var(--gold);text-shadow:0 1px #000,0 0 12px #d8b35a66}
+header,dialog,details{border-radius:10px;background:radial-gradient(ellipse at top,#ffffff1c,transparent 60%),repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px),var(--panel);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px #d8b35a80,0 12px 30px #000b}
+header{padding:22px}details{padding:12px 16px;border:1px solid var(--gold)}summary{cursor:pointer;font:700 17px Cinzel,serif;color:var(--gold)}
+#focus{padding:10px 16px;text-align:center;border-block:1px solid var(--gold);background:linear-gradient(90deg,transparent,var(--panel) 20% 80%,transparent)}
+.suit{position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),transparent 65%),var(--panel);box-shadow:inset 0 1px #fff3,0 6px 14px #0009}
+.suit::after{content:attr(data-sym);position:absolute;right:6px;top:-14px;font-size:84px;opacity:.14}
+.bar{border-radius:4px;background:linear-gradient(#fff8,transparent 50%,#0006),var(--c);box-shadow:0 0 8px var(--c)}
+#pg{font:700 15px Cinzel,serif;color:var(--gold)}
+.book{position:relative;padding:20px;background:radial-gradient(circle at 25% 15%,#ffffff24,transparent 45%),repeating-radial-gradient(circle at 30% 40%,#0000 0 3px,#0002 3px 4px),linear-gradient(135deg,#0000 40%,#0008),var(--binder);box-shadow:inset 0 0 0 4px #0006,inset 0 0 40px #000a,0 24px 50px #000c}
+.book::before{content:"";position:absolute;inset:8px;border:2px dashed #d8b35a99;border-radius:8px;pointer-events:none}
+.page{border-radius:8px;border:1px solid #d8b35a66;background:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 4px),radial-gradient(#ffffff14,transparent 75%),var(--page)}
+.rings{background:repeating-linear-gradient(transparent 0 46px,#232a36 46px 49px,#fff 52px,var(--steel) 56px,#39414f 63px,#000a 66px,transparent 69px 100px)}
+.pocket{border-radius:9px;background:linear-gradient(160deg,#ffffff1a,transparent 35%,#0004);box-shadow:inset 0 0 8px #000a,0 1px #fff2}
+.no{color:var(--gold);text-shadow:0 1px 2px #000}
+.card{position:relative;padding:5px;gap:2px;box-shadow:inset 0 0 0 1px #fff9,inset 0 0 0 3px #0004,0 5px 10px #000a;transition:transform .2s}
+.card:hover{transform:translateY(-4px) scale(1.03);z-index:2}
+.top1{align-items:center;background:linear-gradient(#fff5,#0000 45%,#0005),var(--c);text-shadow:0 1px 2px #000}
+.stars{color:#ffe28a;font-size:10px;letter-spacing:-1px;white-space:nowrap}
+.nm{font-family:Cinzel,serif;font-size:11px;background:linear-gradient(#fffc,#fff6);border:1px solid #0006;border-radius:3px;padding:1px 3px}
+.art{border-radius:4px;box-shadow:inset 0 0 18px #000,0 0 0 1px var(--gold);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 85%,#fff),transparent 62%),repeating-conic-gradient(from 20deg,#ffffff1c 0 8deg,transparent 0 24deg),linear-gradient(#0000 55%,#000b),var(--ink)}
+.card[data-s="1"] .art{background:repeating-radial-gradient(circle,#0000 0 9px,#ffffff26 10px 11px),radial-gradient(var(--c),#0000 70%),var(--ink)}
+.card[data-s="2"] .art{background:repeating-linear-gradient(45deg,#ffffff1f 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,#ffffff1f 0 1px,transparent 1px 11px),radial-gradient(var(--c),#0000 75%),var(--ink)}
+.card[data-s="3"] .art{background:radial-gradient(circle at 20% 25%,#fff5 0 2px,#0000 3px),radial-gradient(circle at 80% 70%,#fff5 0 2px,#0000 3px),radial-gradient(var(--c),#0000 75%),var(--ink)}
+.art .emblem{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 3px 4px #000)}.art small{text-shadow:0 1px 3px #000}
+.tx{font:500 10px/1.15 Rajdhani,sans-serif;height:27px;overflow:hidden;background:#fffaf0d9;border:1px solid #0005;border-radius:3px;padding:1px 3px}
+.ap{background:linear-gradient(#ffffff30,#0000 50%),var(--ink);border:1px solid var(--gold)}
+.card.special::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 25%,#ff7ad94d 40%,#7ae7ff4d 50%,#fff07a4d 60%,#0000 75%);mix-blend-mode:screen}
+.relic::before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);border-radius:7px;box-shadow:inset 0 0 10px #8a6a2a66;pointer-events:none}
+.window{box-shadow:inset 0 0 22px #000,0 0 0 2px #17100d}.plate{border-radius:4px;background:linear-gradient(#ffffff26,#0000 50%),#17100d}
+.tome svg{filter:drop-shadow(0 10px 10px #000c) drop-shadow(0 0 8px #d8b35a55)}
+.gbox{border:1px solid #d8b35a80;border-radius:8px;padding:10px;margin-bottom:10px;background:#ffffff08}
+@media(max-width:760px){.nm{font-size:9px}.stars{font-size:7px}.tx{display:none}.book{padding:12px}}
+@media(prefers-reduced-motion:reduce){.card,.relic{transition:none}.card:hover,.relic:hover{transform:none}}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 55%,#000a)}
+
+textarea#in{width:100%}.rouzer{display:block}
+</style></head><body>
+<div id="bg" aria-hidden="true"></div>
+<div class="wrap">
+<input id="title" aria-label="Page name" maxlength="60" style="width:100%;font:700 28px Cinzel,serif;color:var(--gold)">
+<div id="stage"></div>
+<details id="ins" open><summary>Insert a deck</summary><label>Deck code<textarea id="in" rows="3" placeholder="Paste a code from your deck binder (starts with DECK1.)" style="width:100%"></textarea></label>
+<div class="row"><button id="add">Insert deck</button></div><p id="msg" role="status"></p><div id="list"></div></details>
+<div class="row"><label>Weapon <select id="weapon"><option value="blade">Blade</option><option value="blaster">Blaster</option></select></label></div>
+<details><summary>Background</summary><div class="row" id="presets"></div><div class="row"><button id="bgup">Upload your own background</button><button id="bgoff">Remove upload</button><label>Image fit <select id="bgfit"><option value="cover">Fill screen</option><option value="contain">Show whole image</option></select></label></div></details>
+<div id="view" hidden>
+<div class="row" id="picks"></div><h2 id="dname"></h2><p id="ddesc"></p>
+<div class="row"><button id="prev">Previous pages</button><span id="pg"></span><button id="next">Next pages</button></div>
+<div class="book"><div class="page" id="left"></div><div class="rings"></div><div class="page" id="right"></div></div>
+</div></div>
+<dialog id="card"><h2 id="cname"></h2><p id="cinfo"></p><div id="cimg"></div><p id="ctext" style="white-space:pre-line"></p><button id="close">Close</button></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.random()*a.length|0];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const img=src=>{const i=el('img');i.src=src;i.alt='';return i};
+const emblem=(src,s)=>{const e=el('div','emblem');if(src)e.append(img(src));else e.textContent=s;return e};
+const S=[
+{s:'♠',n:'Beast',c:'#1f4fa8',d:'Your fighters. They attack, defend and win the duel.',f:'an aggressive battle deck',a:['Iron','Mirror','Thunder','Crimson','Azure'],b:['Stag','Drake','Lion','Hawk','Cobra'],e:['Gains 500 ATK when attacking.','Can attack twice if you discard 1 card.','When destroyed, draw 1 card.']},
+{s:'♦',n:'Spell',c:'#c46a12',d:'One-time powers you play on your turn to boost or strike.',f:'a combo and tactics deck',a:['Burst','Solar','Rapid','Prism'],b:['Vent','Surge','Slash','Shift'],e:['Draw 2 cards.','One Beast gains 1000 ATK this turn.','Destroy 1 set card.']},
+{s:'♣',n:'Trap',c:'#23713f',d:'Set face down, then spring them on your opponent’s turn.',f:'a control deck that punishes attacks',a:['Hidden','Shattered','Silent','Binding'],b:['Snare','Reflection','Seal','Ambush'],e:['Negate 1 attack.','Return the attacker to its owner’s hand.','Cancel 1 Spell.']},
+{s:'♥',n:'Bond',c:'#a3141c',d:'Allies and contracts that heal, protect and power up Beasts.',f:'a support deck built to outlast',a:['Guardian','Eternal','Sacred','Kindred'],b:['Pact','Oath','Charm','Link'],e:['Restore 1000 life.','Equipped Beast cannot be destroyed once.','Revive 1 Beast from your discard pile.']}];
+const L=t=>t.trim().split('\n').map(x=>x.split('|'));
+const PH={0:{d:'Rare summons that usually fight without skills.'},1:{n:'Combat',d:'Unique attacks you perform yourself.',f:'an aggressive combat deck',l:L(`
+Rising Dragon Uppercut|Deal 900 damage and launch the target, so it cannot block next turn.
+Falling Comet Heel|Deal 1000 damage. Deals 300 more if the target attacked last turn.
+Iron Palm Breaker|Deal 700 damage and ignore the target’s defense.
+Whirlwind Roundhouse|Deal 500 damage to every opposing Beast.
+Viper Jab Flurry|Hit 4 times for 250 damage each.
+Thunderclap Elbow|Deal 800 damage. The target cannot use Traps this turn.
+Shoulder Ram|Deal 600 damage and switch the target to defense.
+Crescent Sweep|Deal 500 damage and trip the target, cancelling its next attack.
+Meteor Suplex|Deal 1200 damage, but you take 300.
+Mirror Counter|When attacked, return the full damage to the attacker.
+Flash Step Slash|Attack first, before any response, for 700 damage.
+Lion’s Roar Headbutt|Deal 900 damage. Deals double if your life is below the target’s.
+Phantom Knee|Deal 600 damage directly to your opponent.
+Hundred Fist Barrage|Discard up to 3 cards and deal 500 damage for each.`)},
+2:{d:'Debuffs you inflict on others.',f:'a control deck that weakens opponents',l:L(`
+Crippled Stance|The target loses 500 ATK for 2 turns.
+Shattered Guard|The target takes 300 extra damage from every hit this turn.
+Concussion|The target skips its next attack.
+Bleeding Cut|The target takes 200 damage at the start of each of its turns.
+Pressure Point Lock|The target cannot use its effects until your next turn.
+Blinding Dust|The target’s next attack misses.
+Sapped Strength|Halve the target’s ATK this turn.
+Heavy Limbs|The target cannot attack twice and loses 300 ATK.
+Marked Prey|Your attacks on the target gain 500 ATK.
+Dread|The target cannot attack you while you have a buff.`)},
+3:{d:'Buffs you apply to yourself.',f:'a buff deck built to keep you standing',l:L(`
+Second Wind|Restore 1000 of your life.
+Adrenaline Surge|Gain 800 ATK this turn.
+Iron Skin|Halve all damage you take until your next turn.
+Battle Focus|Your next attack cannot miss or be countered.
+Quickened Step|Use 2 Combat cards this turn.
+Unbreakable Will|Survive one defeating hit with 100 life.
+Warrior’s Breathing|Restore 400 life at the start of your next 3 turns.
+Burning Spirit|Gain 300 ATK for each debuff on your opponents.
+Clear Mind|Remove all debuffs from yourself and draw 1 card.
+Guard Aura|Negate the next damage you would take.`)}};
+const look=(i,p)=>p?{...S[i],...PH[i]}:S[i];
+const kind=a=>{const n=a.filter(c=>c.p).length;return !n?0:n===a.length?1:2};
+const suitsFor=a=>S.map((t,i)=>{const k=kind(a),q=look(i,k===1);return k===2&&i===1?{...q,n:'Spell/Combat'}:q});
+const UP=[[
+['Then draw 1 card.','One Beast gains 300 ATK this turn.'],
+['Your opponent cannot respond with Traps.','Return this card to your hand if a Beast wins a battle this turn.'],
+['All your Beasts gain 800 ATK this turn.','Destroy 1 opposing Beast with 2000 ATK or less.'],
+['Your Beasts cannot be destroyed until your next turn.','Revive 1 Beast and let it attack immediately.'],
+['Destroy all opposing set cards, then one Beast attacks twice.','Fuse 2 Beasts from your hand or field without a Bond.']],[
+['Chain: draw 1 card if this hits.','Gain 300 ATK this turn.'],
+['This attack cannot be countered by Traps.','Attack again at half ATK.'],
+['Break guard: ignore the defender’s effects.','Hit every opposing Beast for 800 damage.'],
+['You take no damage until your next turn.','Recover life equal to half the damage dealt.'],
+['Finisher: double your ATK and break through all defenders.','Use 2 other Combat cards from your discard pile at once.']]];
+const full=c=>[c.text,...(c.s===1?UP[c.p?1:0].slice(0,Math.floor(c.level/2)).map((o,i)=>`${i*2+2}★: ${o[(c.v>>i)&1]}`):[])];
+const lead=d=>{const n=S.map((_,i)=>d.cards.filter(c=>c.s===i).length);return n.indexOf(Math.max(...n))};
+let BOOST=-1;const MULT=1.1,up=n=>Math.round(n*MULT/10)*10;
+const lines=c=>full(c).map(t=>c.s===1&&BOOST===1?t.replace(/\d+(?= (?:damage|more\b|ATK\b(?! or less)))/g,n=>up(+n)):t);
+function cardEl(c){const t=look(c.s,c.p),sp=c.adv||c.fus,kindName=c.fus?'Fusion':c.adv?'Advent '+t.n:t.n,b=el('button',sp?'card special':'card');b.style.setProperty('--c',sp?`color-mix(in srgb,${t.c} 60%,#8b3fd1)`:t.c);
+ const top=el('div','top1');top.append(el('span','',t.s),el('span','stars',c.s<2?'★'.repeat(c.level):''));
+ const art=el('div','art');art.append(emblem(c.img,t.s),el('small','',kindName));
+ const ap=el('div','ap');ap.append(el('span','',c.s?kindName+(BOOST===c.s?' ▲':''):'ATK '+(BOOST===0?up(c.ap)+' ▲':c.ap)),el('span','',t.s));
+ b.dataset.s=c.s;b.append(top,el('div','nm',c.name),art,el('div','tx',lines(c)[0]),ap);b.title=c.name+': '+lines(c).join(' ');b.onclick=()=>edit(c);return b}
+const C=[['panel','Panels','#0b1120'],['btn','Buttons','#2b374b'],['steel','Text','#c9d2dc'],['gold','Trim','#d8b35a'],['binder','Binder','#5a1016'],['page','Pages','#1b2433'],['cover','Deck cover','#3567b5'],['frame','Card frame','#a9b4c2'],['sword','Blade','#d5dde7'],['blaster','Blaster trim','#e0b53c'],...S.map((t,i)=>['s'+i,t.n+' suit',t.c])];
+const rr=(x,y,w,h)=>`M${x+7} ${y}H${x+w-7}Q${x+w} ${y} ${x+w} ${y+7}V${y+h-7}Q${x+w} ${y+h} ${x+w-7} ${y+h}H${x+7}Q${x} ${y+h} ${x} ${y+h-7}V${y+7}Q${x} ${y} ${x+7} ${y}Z`;
+function wcard(s,d,cx,cy,my,R){const inset=(a,b)=>`translate(${cx} ${cy}) scale(${a} ${b}) translate(${-cx} ${-cy})`;
+ return `<path d="${d}" fill="url(#gd)" stroke="#1c1204" stroke-width="3"/>
+ <g transform="${inset(.86,.91)}"><path d="${d}" fill="${S[s].c}" stroke="#1c1204" stroke-width="2"/><path d="${d}" fill="url(#cv)"/></g>
+ <g transform="${inset(.72,.81)}"><path d="${d}" fill="none" stroke="url(#gd)" stroke-width="1.5" stroke-dasharray="9 3"/></g>
+ <circle cx="${cx}" cy="${my}" r="${R+4}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 4"/>
+ <circle cx="${cx}" cy="${my}" r="${R}" fill="#0d1224" stroke="url(#gd)" stroke-width="3"/>
+ <text x="${cx}" y="${my+1}" font-size="${R*1.45}" fill="#fff" dominant-baseline="central">${S[s].s}</text>
+ <text x="${cx}" y="${my+R+12}" font-size="9" fill="#ffe9a8">★ ★ ★</text>
+ <g transform="${inset(.86,.91)}"><path d="${d}" fill="url(#sh)"/></g>`}
+function sword(label){const box=el('div','weapon'),list=(W.decks.length&&D.parts?D.parts.map(x=>x.s):W.decks.map(lead)),suits=list.length?list:[0,1,2,3];
+ const full=!!(W.decks.length&&D.parts);
+ const fan=list.slice(0,3).map((s,i,a)=>`<g transform="rotate(${(i-(a.length-1)/2)*38} 800 140)">${wcard(s,rr(772,10,56,98),800,59,44,15)}</g>`).join('');
+ const ring=!full?fan:Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30} 800 140)">${wcard(suits[i%suits.length],'M767 14Q800 4 833 14L815 96H785Z',800,54,38,13)}</g>`).join('');
+ const back=W.weapon!=='blaster'?ring:!full?list.slice(0,3).map((s,i,a)=>`<g transform="rotate(${(i-(a.length-1)/2)*30} 830 170)">${wcard(s,rr(796,2,68,104),830,54,40,18)}</g>`).join(''):
+ Array.from({length:6},(_,i)=>`<g transform="translate(${212+i*66} 70) rotate(7)">${wcard(suits[i%suits.length],'M-27 -58L-16 -70H16L27 -58V8H-27Z',0,-31,-42,13)}</g>`).join('');
+ const clamp=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="11" rx="3" fill="#17181c" stroke="#4a2c05" stroke-width="2"/>`,mount=d=>`<path d="${d}" fill="var(--blaster)" stroke="#4a2c05" stroke-width="3" stroke-linejoin="round"/>`;
+ const dock=W.weapon!=='blaster'?'':full?mount('M172 60H580L588 74H164Z')+Array.from({length:6},(_,i)=>clamp(182+i*66,54,58)).join(''):list.length?mount('M756 66H896L906 86H746Z')+clamp(768,60,40)+clamp(842,60,40):'';
+ const trigger=x=>`<path d="M${x} 182h28q-7 18 3 30q7 10-3 20q-30-14-28-50Z" fill="#565d6e" stroke="#0c0d10" stroke-width="3"/><path d="M${x+8} 196h12M${x+10} 204h12M${x+14} 212h11" stroke="#0c0d10" stroke-width="2" fill="none"/><circle cx="${x+14}" cy="185" r="7" fill="url(#gd)" stroke="#1c1204" stroke-width="2"/><path d="M${x+10} 185h8" stroke="#1c1204" stroke-width="2"/>`;
+ const metal='url(#st)',gold='var(--blaster)',body=W.weapon==='blaster'&&!full?
+ `<g stroke="#17120a" stroke-width="3" stroke-linejoin="round">
+ <path d="M548 90L590 26L722 40L700 96Z" fill="#17181c"/><path d="M596 40L708 52L704 66L588 54Z" fill="${gold}"/>
+ <path d="M500 184H640L604 270L512 250Z" fill="#17181c"/><path d="M522 196H618L592 250L530 236Z" fill="${gold}"/><path d="M530 254l68 14-4 9-68-14z" fill="#d5dde7"/>
+ <path d="M84 140L150 124H430L468 140L430 156H150Z" fill="#1fb35a"/><path d="M160 140H236L256 130H340L358 140H424" fill="none" stroke="#b8ffcf"/>
+ <rect x="62" y="122" width="30" height="36" rx="8" fill="#1fb35a"/><rect x="92" y="126" width="18" height="28" fill="#17181c"/>
+ <path d="M24 82L250 74L470 62L548 96L452 116L352 106L138 108Z" fill="${gold}"/>
+ <path d="M54 194L150 172L356 176L470 164L560 194L420 222L236 204Z" fill="${gold}"/>
+ <path d="M236 90L432 78L486 98L420 102Z M230 188L420 186L486 180L412 208Z" fill="#8a1620"/>
+ <path d="M430 100L520 72H790L880 90L898 140L850 190H520L430 172L478 140Z" fill="#8a1620" stroke="${gold}" stroke-width="6"/>
+ <path d="M690 74H872L962 66L944 112L880 122L850 100H716Z" fill="${gold}"/>
+ <path d="M786 82h26l-6 34h-26zM826 82h26l-6 34h-26z" fill="#1fb35a"/>
+ <path d="M510 136L566 100H690L752 136L690 174H566Z" fill="${gold}"/>
+ <path d="M548 136L582 116H674L712 136L674 158H582Z" fill="#17181c"/><path d="M588 136L608 124H652L674 136L652 149H608Z" fill="#1fb35a"/>
+ <path d="M728 182Q734 256 862 236V219Q752 238 744 182Z" fill="var(--blaster)" stroke="#1c1204" stroke-width="3"/>${trigger(772)}
+ <path d="M838 170L914 130L948 160L992 260L928 272L894 200L858 196Z" fill="#8a1620"/>
+ <path d="M906 176L936 170L970 248L938 254Z" fill="${gold}"/></g><rect x="50" y="120" width="12" height="40" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="104" y="118" width="14" height="44" rx="3" fill="#c3ccd8" stroke="#0c0d10" stroke-width="2"/><rect x="190" y="118" width="18" height="44" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="286" y="118" width="18" height="44" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="392" y="116" width="22" height="48" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><path d="M150 182H330L316 194H166Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M180 78L360 72L372 86L196 92Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M556 82H680L694 98H544Z" fill="#a8202e" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M762 122H860L876 142L850 172H762L774 148Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M776 132H848L860 143L842 162H776L784 148Z" fill="#a8202e" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M600 136L618 124H646L664 136L646 148H618Z" fill="#2cc46a" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><rect x="540" y="32" width="22" height="22" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="700" y="34" width="26" height="30" rx="8" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><path d="M904 190L934 182L958 244L930 252Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M528 214l58-12 4 9-58 12Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M522 232l58-12 4 9-58 12Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><circle cx="204" cy="140" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M201 140h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="300" cy="140" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M297 140h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="570" cy="90" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M567 90h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="668" cy="90" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M665 90h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="836" cy="132" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M833 132h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="920" cy="160" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M917 160h6" stroke="#0c0d10" stroke-width="1.5"/>`:W.weapon==='blaster'?
+ `<path d="M620 100L664 34H768L742 100Z" fill="#17181c" stroke="${gold}" stroke-width="5"/><path d="M604 180H722L694 264H598Z" fill="#17181c" stroke="${gold}" stroke-width="5"/>
+ <path d="M62 140L140 108H640V172H140Z" fill="#1f9a4d" stroke="#0b3d20" stroke-width="3"/><circle cx="62" cy="140" r="17" fill="#17181c" stroke="#3fe07a" stroke-width="7"/>
+ <path d="M28 94L168 66H560L720 82V104H122Z" fill="${gold}" stroke="#4a2c05" stroke-width="3"/><path d="M50 188L180 214H540L660 176H122Z" fill="${gold}" stroke="#4a2c05" stroke-width="3"/>
+ <path d="M752 182Q758 254 886 235V217Q778 236 769 182Z" fill="var(--blaster)" stroke="#1c1204" stroke-width="3"/><path d="M852 168L922 146L988 256L938 276Z" fill="#8a1620" stroke="${gold}" stroke-width="6"/>
+ <path d="M606 88H852L912 68H972L944 134L900 188H606L646 140Z" fill="#8a1620" stroke="${gold}" stroke-width="6"/>
+ <path d="M656 138L758 100L866 132L764 172Z" fill="${gold}" stroke="#17181c" stroke-width="5"/><path d="M710 137L760 118L814 134L762 154Z" fill="#17181c"/>
+ <path d="M884 90h18l-8 44h-18zM916 84h18l-10 40h-16z" fill="#3fe07a"/><rect x="34" y="124" width="14" height="32" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="108" y="118" width="16" height="44" rx="3" fill="#c3ccd8" stroke="#0c0d10" stroke-width="2"/><rect x="188" y="104" width="20" height="72" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="556" y="104" width="20" height="72" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><path d="M230 108H520L504 120H246Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M230 172H520L504 160H246Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M180 72L520 70L540 88L204 92Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M220 76H490L500 83H232Z" fill="${gold}" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M680 96H842L862 108L846 120H690Z" fill="#a8202e" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M650 162H880L866 180H640Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><rect x="690" y="44" width="44" height="16" rx="3" fill="#3a3e48" stroke="#0c0d10" stroke-width="2"/><rect x="750" y="40" width="14" height="30" rx="3" fill="#c3ccd8" stroke="#0c0d10" stroke-width="2"/>${trigger(782)}<path d="M874 178L914 164L962 244L936 252Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M614 208H700L696 220H610Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M610 232H694L690 244H606Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><circle cx="198" cy="116" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M195 116h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="198" cy="164" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M195 164h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="566" cy="116" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M563 116h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="566" cy="164" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M563 164h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="668" cy="172" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M665 172h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="858" cy="172" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M855 172h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="908" cy="190" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M905 190h6" stroke="#0c0d10" stroke-width="1.5"/>`:
+ `<g transform="translate(0,30)"><path d="M8 110L170 66H640L720 56L752 88V134L720 166L640 154H170Z" fill="${metal}" stroke="#1b2a52" stroke-width="3"/>
+ <path d="M90 110L210 88H610L660 110L610 132H210Z" fill="#d8b35a" stroke="#6d4d10" stroke-width="2"/>
+ <path d="M720 66L760 58L850 72L880 96V124L850 148L760 162L720 156L748 134V88Z" fill="#1b2a52" stroke="#d8b35a" stroke-width="5"/>
+ <path d="M764 82H842L860 110L842 138H764L750 110Z" fill="#a3141c" stroke="#d5dde7" stroke-width="5"/>
+ <rect x="880" y="96" width="92" height="28" fill="#20242d"/><path d="M892 96l-8 28M912 96l-8 28M932 96l-8 28M952 96l-8 28" stroke="#8a94a6" stroke-width="5"/>
+ <path d="M972 90L996 110L972 130Z" fill="#d8b35a"/><path d="M110 110L220 74H620L660 88H232Z" fill="#c3ccd8" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M110 110L220 146H620L660 132H232Z" fill="#8994a8" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M228 96H600L636 110L600 124H228L200 110Z" fill="#b8912f" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M250 104H580L596 110L580 116H250L236 110Z" fill="#17181c" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M682 76L720 64V156L682 144Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><rect x="700" y="62" width="12" height="96" rx="3" fill="#d8b35a" stroke="#0c0d10" stroke-width="2"/><path d="M730 62L752 40L790 58Z" fill="#d8b35a" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M730 158L752 180L790 162Z" fill="#d8b35a" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M756 72H846L866 90H744Z" fill="#24376a" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M756 148H846L866 130H744Z" fill="#24376a" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><rect x="868" y="88" width="16" height="44" rx="3" fill="#d8b35a" stroke="#0c0d10" stroke-width="2"/><path d="M904 96h9l-8 28h-9Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M923 96h9l-8 28h-9Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M942 96h9l-8 28h-9Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><path d="M961 96h9l-8 28h-9Z" fill="#3a3e48" stroke="#0c0d10" stroke-width="2" stroke-linejoin="round"/><rect x="968" y="92" width="10" height="36" rx="3" fill="#c3ccd8" stroke="#0c0d10" stroke-width="2"/><circle cx="736" cy="78" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M733 78h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="736" cy="142" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M733 142h6" stroke="#0c0d10" stroke-width="1.5"/><circle cx="862" cy="110" r="5" fill="#8d94a3" stroke="#0c0d10" stroke-width="2"/><path d="M859 110h6" stroke="#0c0d10" stroke-width="1.5"/></g>${W.decks.length?'<text x="806" y="153" font-size="38" fill="#fff">♠</text>':''}`;
+ const metalize=t=>[['var(--blaster)','au'],['#8a1620','cr'],['#17181c','bk'],['#3a3e48','gm']].reduce((a,[c,id])=>a.replaceAll(`fill="${c}"`,`fill="url(#${id})"`),t);
+ const rivets=p=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="url(#gd)" stroke="#1c1204" stroke-width="1.5"/><path d="M${x-2.5} ${y}h5" stroke="#1c1204"/>`).join('');
+ const jewelAt=(x,y,R,id,glow)=>`<circle cx="${x}" cy="${y}" r="${R+9}" fill="${glow}" opacity=".22"/><circle cx="${x}" cy="${y}" r="${R+3}" fill="url(#gd)" stroke="#1c1204" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${R}" fill="url(#${id})"/><circle cx="${x-R/3}" cy="${y-R/3}" r="${R/6}" fill="#fff" opacity=".45"/>`;
+ const line=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+ const detail=W.weapon!=='blaster'?`<g transform="translate(0,30)">${line('M16 108L170 70H636','#fff',2.5,'opacity=".3"')}${line('M16 112L170 150H636','#0b1122',2.5,'opacity=".7"')}${line('M205 81H600M205 139H600','#14234a',3,'stroke-dasharray="14 5 3 5 7 9"')}${line('M205 83H600M205 141H600','#fff',1,'stroke-dasharray="14 5 3 5 7 9" opacity=".6"')}${line('M852 96h24M852 124h24','url(#gd)',4)}${rivets([[736,82],[736,138],[866,110],[775,70],[775,150]])}${jewelAt(806,110,15,'jr','#ff3b4a')}</g>`
+ :!full?rivets([[180,88],[320,84],[460,76],[190,184],[320,188],[460,180],[760,88],[905,84]])+line('M34 80L250 72L468 61M60 192L150 172L356 175','#fff',1.5,'opacity=".25"')+line('M160 148H420','#b8ffcf',2,'stroke-dasharray="3 7"')+jewelAt(632,136,13,'jg','#3fe07a')
+ :rivets([[190,78],[360,76],[520,76],[190,204],[360,204],[520,204],[880,100],[660,188]])+line('M34 92L168 68H556M56 190L180 212H538','#fff',1.5,'opacity=".25"')+line('M150 140H600','#b8ffcf',2,'stroke-dasharray="3 7"')+jewelAt(762,137,14,'jg','#3fe07a');
+ const px=W.weapon==='blaster'?372:410;
+ box.innerHTML=`<svg class="rouzer" viewBox="0 0 1000 280" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3c0"/><stop offset=".3" stop-color="#d8b35a"/><stop offset=".55" stop-color="#7a5510"/><stop offset=".75" stop-color="#f2d47c"/><stop offset="1" stop-color="#8a6418"/></linearGradient><radialGradient id="cv" cy=".4" r=".7"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".35"/><stop offset=".52" stop-color="#8ff" stop-opacity=".12"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb,var(--blaster) 82%,#fff)"/><stop offset=".35" style="stop-color:var(--blaster)"/><stop offset=".55" style="stop-color:color-mix(in srgb,var(--blaster) 76%,#000)"/><stop offset=".8" style="stop-color:var(--blaster)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--blaster) 66%,#000)"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb,#9a1a26 82%,#fff)"/><stop offset=".35" style="stop-color:#9a1a26"/><stop offset=".55" style="stop-color:color-mix(in srgb,#9a1a26 76%,#000)"/><stop offset=".8" style="stop-color:#9a1a26"/><stop offset="1" style="stop-color:color-mix(in srgb,#9a1a26 66%,#000)"/></linearGradient><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb,#2a2d36 82%,#fff)"/><stop offset=".35" style="stop-color:#2a2d36"/><stop offset=".55" style="stop-color:color-mix(in srgb,#2a2d36 76%,#000)"/><stop offset=".8" style="stop-color:#2a2d36"/><stop offset="1" style="stop-color:color-mix(in srgb,#2a2d36 66%,#000)"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb,#565d6e 82%,#fff)"/><stop offset=".35" style="stop-color:#565d6e"/><stop offset=".55" style="stop-color:color-mix(in srgb,#565d6e 76%,#000)"/><stop offset=".8" style="stop-color:#565d6e"/><stop offset="1" style="stop-color:color-mix(in srgb,#565d6e 66%,#000)"/></linearGradient><radialGradient id="jg" cx=".35" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".3" stop-color="#2fe06e"/><stop offset="1" stop-color="#05070c"/></radialGradient><radialGradient id="jr" cx=".35" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".3" stop-color="#e02a3a"/><stop offset="1" stop-color="#05070c"/></radialGradient><filter id="bev" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="b"/><feSpecularLighting in="b" surfaceScale="4" specularExponent="8" lighting-color="#fff" result="l"><feDistantLight azimuth="245" elevation="42"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="h"/><feComposite in="SourceGraphic" in2="h" operator="arithmetic" k2="1" k3=".14"/></filter><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--sword)"/><stop offset=".5" style="stop-color:color-mix(in srgb,var(--sword) 76%,#000)"/><stop offset=".52" style="stop-color:var(--sword)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sword) 66%,#000)"/></linearGradient></defs>${back}<g class="gun">${metalize(body)}${detail}</g>${metalize(dock)}
+ ${label?`<path d="${W.weapon==='blaster'?'M184 140L204 122H540L560 140L540 158H204Z':'M208 140L240 124H600L634 140L600 156H240Z'}" fill="${W.weapon==='blaster'?'#178043':'#b8912f'}" stroke="#000" stroke-opacity=".35"/>${[1,0].map(o=>`<text class="label" x="${px}" y="${141+o}" font-size="18" fill="${W.weapon==='blaster'?(o?'#04200f':'#d5f5df'):(o?'#f6e2a6':'#231703')}" dominant-baseline="middle"></text>`).join('')}`:''}</svg>`;
+ if(label){box.querySelectorAll('.label').forEach(t=>{t.textContent=label;if(label.length>24){t.setAttribute('textLength','320');t.setAttribute('lengthAdjust','spacingAndGlyphs')}})}return box}
+const P={silver:['Silver marble','#d9dadd','#6c7078','#d6d2ca','#8d867c'],copper:['Copper rust','#d0643c','#5a2012','#5a2410','#140805'],
+jade:['Jade night','#8fc7a4','#245c46','#1d2c48','#060a14'],amber:['Amber ore','#e8bd4c','#6e4a0c','#a45a14','#33220c'],
+steel:['Gold and steel','#e8bd4c','#6e4a0c','#8a8d92','#1c1d20'],obsidian:['Gold and obsidian','#e8bd4c','#6e4a0c','#46423d','#0b0a09']};
+function scene(k){const [,hi,lo,s1,s2]=P[k],w=innerWidth,h=innerHeight,m=w/2;
+ const tex=k==='steel'?`<pattern id="t" width="8" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="7" fill="#fff" opacity=".22"/><rect y="13" width="8" height="3" opacity=".6"/></pattern><rect width="100%" height="100%" fill="url(#t)"/>`
+ :`<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="${k==='silver'?'.004 .012':'.025'}" numOctaves="5" seed="3"/><feDiffuseLighting surfaceScale="${k==='silver'?3:9}" lighting-color="#fff"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#n)" style="mix-blend-mode:multiply" opacity=".8"/>`;
+ const chain=d=>`<g fill="none" stroke-linecap="round"><path d="${d}" stroke="#000" opacity=".5" stroke-width="20" transform="translate(5 8)"/><path d="${d}" stroke="${lo}" stroke-width="7" stroke-dasharray="20 14"/><path d="${d}" stroke="url(#m)" stroke-width="18" stroke-dasharray="12 22" stroke-dashoffset="-17"/><path d="${d}" stroke="#000" opacity=".55" stroke-width="5" stroke-dasharray="10 24" stroke-dashoffset="-18"/></g>`;
+ let o=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${w}" y2="${h}"><stop stop-color="${hi}"/><stop offset=".3" stop-color="${lo}"/><stop offset=".55" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient><rect width="100%" height="100%" fill="url(#f)"/>${tex}`;
+ o+=`<rect x="10" y="10" width="${w-20}" height="${h-20}" fill="none" stroke="url(#m)" stroke-width="20"/><rect x="${m-9}" width="18" height="${h}" fill="url(#m)" stroke="#000" stroke-width="3"/>`;
+ [[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([x,y,a,b])=>o+=`<g transform="translate(${x} ${y}) scale(${a} ${b})"><path d="M0 0H110L0 110Z" fill="url(#m)" stroke="#000" stroke-width="3"/><circle cx="34" cy="34" r="10" fill="#a3141c" stroke="${hi}" stroke-width="4"/></g>`);
+ for(let y=60;y<h-40;y+=70)o+=`<circle cx="10" cy="${y}" r="4" fill="${hi}" stroke="#000"/><circle cx="${w-10}" cy="${y}" r="4" fill="${hi}" stroke="#000"/>`;
+ if(k!=='silver')o+=chain(`M0 ${h*.3}Q${m} ${h*.5} ${w} ${h*.8}`)+chain(`M${w} ${h*.3}Q${m} ${h*.5} 0 ${h*.8}`)+chain(`M0 ${h*.8}Q${m} ${h*1.05} ${w} ${h*.8}`);
+ const R=Math.min(w,h)*.42,cy=h/2,ring=(q,wd,dash='',op=.5)=>`<circle cx="${m}" cy="${cy}" r="${q}" fill="none" stroke="url(#m)" stroke-width="${wd}" stroke-dasharray="${dash}" opacity="${op}"/>`;
+ for(let i=0;i<24;i+=2){const p=k=>`${m+Math.cos(k*Math.PI/12)*(w+h)} ${cy+Math.sin(k*Math.PI/12)*(w+h)}`;o+=`<path d="M${m} ${cy}L${p(i)}L${p(i+1)}Z" fill="${hi}" opacity=".05"/>`}
+ o+=ring(R,10)+ring(R-16,2,'',.7)+ring(R-34,16,'3 14',.45)+ring(R*.62,3,'40 8 4 8')+ring(R*1.18,2,'2 10',.6);
+ for(let i=0;i<8;i++)o+=`<path transform="rotate(${i*45} ${m} ${cy})" d="M${m} ${cy-R-22}l12 22-12 22-12-22Z" fill="url(#m)" stroke="#000" stroke-width="2" opacity=".75"/>`;
+ o+=`<radialGradient id="v" r=".75"><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".8"/></radialGradient><rect width="100%" height="100%" fill="url(#v)"/>`;
+ for(const [q,wd] of [[28,2],[36,1]])o+=`<rect x="${q}" y="${q}" width="${w-q*2}" height="${h-q*2}" fill="none" stroke="url(#m)" stroke-width="${wd}"/>`;
+ [[0,0,1,1],[w,0,-1,1],[0,h,1,-1],[w,h,-1,-1]].forEach(([x,y,a,b])=>o+=`<g transform="translate(${x} ${y}) scale(${a} ${b})" fill="none" stroke="url(#m)" stroke-linecap="round"><path d="M44 190C44 110 70 90 100 92s34 40 8 40-18-24-4-24M190 44C110 44 90 70 92 100s40 34 40 8-24-18-24-4" stroke-width="4"/><path d="M52 250V130M250 52H130" stroke-width="2"/></g>`);
+ for(let i=0;i<70;i++){const x=(i*137.5*7)%w,y=(i*97.3*5)%h;o+=`<circle cx="${x}" cy="${y}" r="${1+i%3*.7}" fill="${hi}" opacity="${.2+i%5*.12}"/>`}
+ return 'url("data:image/svg+xml,'+encodeURIComponent(o+'</svg>')+'")'}
+
+const base=S.map(t=>t.c);
+let W={codes:[],weapon:'blade',bg:null,decks:[]},D,all=[],cur=0,page=0;
+async function read(code){
+ const bin=atob(code.replace(/\s/g,'').replace(/^DECK1\./,''));
+ const s=new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const o=JSON.parse(await new Response(s).text());
+ if(!Array.isArray(o.deck?.cards)||!o.deck.cards.length)throw 0;return o}
+function save(){try{localStorage.setItem('weapons',JSON.stringify({codes:W.codes,weapon:W.weapon,bg:W.bg,title:W.title}))}catch(e){$('msg').textContent='This browser could not save that, so it will be gone after a reload.'}}
+const bgNow=()=>W.bg||all[all.length-1]?.bg||{};
+function backdrop(){const g=bgNow(),k=P[g.key]?g.key:'obsidian',e=$('bg');
+ e.style.backgroundImage=g.img?`url("${g.img}")`:scene(k);e.style.backgroundSize=g.img?g.fit||'cover':'cover';
+ $('bgfit').value=g.fit||'cover';$('bgoff').disabled=!g.img;
+ $('presets').replaceChildren(...Object.entries(P).map(([id,p])=>{const x=el('button',!g.img&&id===k?'on':''),i=el('i');i.style.cssText=`border-color:${p[1]};background:${p[3]}`;x.append(i,p[0]);x.onclick=()=>setBg({key:id,img:''});return x}))}
+function setBg(change){W.bg={...bgNow(),...change};save();backdrop()}
+function edit(c){$('cname').textContent=c.name;
+ $('cinfo').textContent=look(c.s,c.p).s+' '+look(c.s,c.p).n+(c.s<2?', '+'★'.repeat(c.level):'')+(c.s?'':', ATK '+(BOOST===0?up(c.ap):c.ap));
+ $('cimg').replaceChildren(...(c.img?[Object.assign(img(c.img),{style:'max-width:100%'})]:[]));
+ $('ctext').textContent=lines(c).join('\n');$('card').showModal()}
+function book(){$('view').hidden=!D;if(!D)return;
+ const n=S.map((_,i)=>D.cards.filter(c=>c.s===i).length),max=Math.max(...n),top=n.indexOf(max);
+ const mixed=max<D.cards.length*.35||n.filter(x=>x===max).length>1;BOOST=!mixed&&top<2?top:-1;
+ const spreads=Math.ceil(D.cards.length/18);page=Math.max(0,Math.min(page,spreads-1));
+ $('dname').textContent=D.name;$('ddesc').textContent=D.desc;
+ [$('left'),$('right')].forEach((p,side)=>{const start=(page*2+side)*9;p.replaceChildren(...Array.from({length:9},(_,k)=>{const o=el('div','pocket'),c=D.cards[start+k];if(c)o.append(cardEl(c),el('span','no','No. '+String(start+k+1).padStart(3,'0')));return o}))});
+ $('pg').textContent=`Spread ${page+1} of ${spreads}`;$('prev').disabled=!page;$('next').disabled=page>=spreads-1;
+ $('picks').replaceChildren(...(W.decks.length>1?W.decks.map((d,i)=>{const x=el('button','',d.name);x.setAttribute('aria-pressed',i===cur);if(i===cur)x.style.outline='2px solid var(--gold)';x.onclick=()=>{cur=i;page=0;draw()};return x}):[]))}
+function draw(){
+ const master=all.find(o=>o.deck.parts),use=master?[master]:all;W.decks=use.map(o=>o.deck);
+ cur=Math.min(cur,Math.max(0,W.decks.length-1));D=W.decks[cur];
+ const colors=all[all.length-1]?.colors||{};
+ C.forEach(([k,,v])=>document.documentElement.style.setProperty('--'+k,colors[k]||v));
+ S.forEach((t,i)=>t.c=colors['s'+i]||base[i]);
+ $('weapon').value=W.weapon;backdrop();
+ const list=W.decks;D=D||{};$('stage').replaceChildren(sword(list.map(d=>d.name).join(' · ')));D=list[cur];book();
+ $('list').replaceChildren(...all.map((o,i)=>{const r=el('div','row'),x=el('button','','Remove');x.onclick=()=>{W.codes.splice(i,1);all.splice(i,1);page=0;save();draw()};
+  r.append(el('span','',S[lead(o.deck)].s+' '+o.deck.name+', '+o.deck.cards.length+' cards'),x);return r}))}
+$('add').onclick=async()=>{const code=$('in').value.trim();let o;
+ try{o=await read(code)}catch(e){$('msg').textContent='That code could not be read. Copy the whole code from the binder and paste it again.';return}
+ if(o.deck.parts||all.some(x=>x.deck.parts)){W.codes=[];all=[]}
+ if(all.length>=3){$('msg').textContent='The weapon holds 3 decks. Remove one first.';return}
+ W.codes.push(code);all.push(o);W.bg=null;cur=all.length-1;page=0;$('in').value='';$('msg').textContent='Inserted '+o.deck.name+'.';save();draw()};
+$('title').onchange=()=>{W.title=$('title').value.trim();showName();save()};
+function showName(){$('title').value=document.title=W.title||'Mirror Suit Weapons'}
+$('weapon').onchange=()=>{W.weapon=$('weapon').value;save();draw()};
+$('prev').onclick=()=>{page--;book()};$('next').onclick=()=>{page++;book()};
+$('close').onclick=()=>$('card').close();
+$('bgup').onclick=()=>{$('file').value='';$('file').click()};
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const i=new Image();i.onload=()=>{const r=Math.min(1,1600/Math.max(i.width,i.height)),c=el('canvas');c.width=i.width*r;c.height=i.height*r;c.getContext('2d').drawImage(i,0,0,c.width,c.height);setBg({img:c.toDataURL('image/webp',.82)});URL.revokeObjectURL(i.src)};i.src=URL.createObjectURL(f)};
+$('bgoff').onclick=()=>setBg({img:''});
+$('bgfit').onchange=()=>setBg({fit:$('bgfit').value});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(backdrop,200)});
+try{Object.assign(W,JSON.parse(localStorage.getItem('weapons')))}catch(e){}
+showName();
+(async()=>{for(const c of W.codes){try{all.push(await read(c))}catch(e){}}W.codes=W.codes.slice(0,all.length);draw()})();
+</script></body></html>
